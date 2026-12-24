@@ -35,10 +35,31 @@ code gets the answer wrong in three ways:
    spread across flags, effects and callbacks,
    [find-overengineering](../find-overengineering/SKILL.md) for guards and
    fallbacks nothing needs, and [ratchet-files](../ratchet-files/SKILL.md)
-   for files too big to read whole. To reason across all of it at
-   once, script a skeleton with the function bodies stripped and a graph of
-   what imports what, and use git history as evidence of what really changes
-   together. Keep the list in a file so it survives compaction.
+   for files too big to read whole.
+
+   For Rust and TS/JS, also run this skill's structure check from the
+   repository root (Node 22.18+, nothing to install):
+
+   ```sh
+   node <this skill's directory>/scripts/check-structure/check-structure.mjs --json
+   ```
+
+   It reports module cycles, tangles, fields used outside their type, shallow
+   modules, wide directories, long files and tests on the real clock; exit
+   code 1 means it found some. Each finding is a symptom. Check it against the
+   code, then file it under the cause that explains it, or under Kept with the
+   reason if it is a false positive or the right design. One cause often
+   explains many findings: a struct every caller reaches into, or tests that
+   sleep because nothing reports completion. Never file a finding under a
+   move that would only quiet the check. Done when every finding sits under
+   a cause or under Kept; a pasted dump of findings is not coverage.
+
+   To reason across all of it at once, script a skeleton with the function
+   bodies stripped and a graph of what imports what, and use git history as
+   evidence of what really changes together. For Rust and TS/JS, the same
+   script with `--write-ir <file>` writes every definition, what it references
+   and its body, one JSON line each, to build these from. Keep the list in a
+   file so it survives compaction.
 2. **Redesign from the list.** Work out the system as if it had known today's
    requirements from the start. Look for the one fix behind several problems;
    it often looks nothing like them. Never patch special cases one by one.

@@ -6,11 +6,6 @@
       "sourceType": "local",
       "computedHash": "1c4cf35c423527c02250acb7cc7d1ce5b59682fdcb202af2063a28844214b431"
     },
-    "launch-video": {
-      "source": "/Users/david/dev/skills/skills/graphics/launch-video",
-      "sourceType": "local",
-      "computedHash": "a53e52c438d2d3c0073c87d337f167b6e4d5b0cba37a58fe80bae0da787db2b9"
-    },
     "typesafe-ai": {
       "source": "typesafe-ai/skills",
       "sourceType": "github",

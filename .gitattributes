@@ -5,3 +5,5 @@ specs/done/provider-support/assets/provider-stdout.txt whitespace=-blank-at-eol
 **/generated/** linguist-generated
 **/*.generated.* linguist-generated
 **/vendor/** linguist-vendored
+# Imported from dzhng/skills and maintained upstream.
+.agents/skills/isometric-motion/** linguist-vendored
