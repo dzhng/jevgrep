@@ -12,7 +12,7 @@ function size(bytes: number): string {
   const units = ["KiB", "MiB", "GiB"];
   let value = bytes / 1024;
   let unit = 0;
-  while (unit < units.length - 1 && value >= 1024) {
+  while (unit < units.length - 1 && Math.round(value * 10) / 10 >= 1024) {
     value /= 1024;
     unit++;
   }
